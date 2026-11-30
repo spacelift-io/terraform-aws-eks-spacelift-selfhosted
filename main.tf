@@ -76,6 +76,8 @@ module "spacelift" {
   rds_parameter_group_description        = var.rds_parameter_group_description
   rds_subnet_group_name                  = var.rds_subnet_group_name
   rds_password_sm_arn                    = var.rds_password_sm_arn
+  rds_global_cluster_identifier          = var.rds_global_cluster_identifier
+  rds_is_global_secondary                = var.rds_is_global_secondary
   rds_delete_protection_enabled          = var.rds_delete_protection_enabled
   rds_engine_version                     = var.rds_engine_version
   rds_engine_mode                        = var.rds_engine_mode
@@ -87,6 +89,7 @@ module "spacelift" {
   rds_apply_immediately                  = var.rds_apply_immediately
   rds_enable_http_endpoint               = var.rds_enable_http_endpoint
   rds_allow_auto_minor_version_upgrade   = var.rds_allow_auto_minor_version_upgrade
+  rds_enabled_cloudwatch_logs_exports    = var.rds_enabled_cloudwatch_logs_exports
 
   s3_bucket_configuration          = var.s3_bucket_configuration
   enable_flows                     = local.flows_enabled
