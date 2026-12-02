@@ -875,7 +875,7 @@ variable "flows" {
     acm_arn              = string
     organization_name    = string
     admin_email          = string
-    admin_password       = string
+    admin_password       = optional(string)
     database_url         = optional(string)
     expose_gateway       = optional(bool, false)
     service_account_name = optional(string, "spacelift-flows")
@@ -893,7 +893,9 @@ variable "flows" {
     - `organization_name`: the name of the organization Flows creates on its first start. It's a display name
       (e.g., "My Corp"), and shows up in places like invitation emails.
     - `admin_email`: the email of the admin user Flows creates on its first start.
-    - `admin_password`: the password that admin user logs in with, at least 32 characters long.
+    - `admin_password`: the password that admin user logs in with, at least 32 characters long. Optional: people
+      get into Flows through Spacelift, where root space admins are Flows admins too. Set it if you want a
+      break-glass login for when Spacelift Deploy is unavailable.
     - `database_url`: the connection string of the Flows database. Set it when `create_database` is false.
     - `expose_gateway`: whether to route `gateway.<domain>` to the Flows gateway, for agents that run outside the cluster.
     - `service_account_name`: the name of the Kubernetes service account used by Flows. Defaults to spacelift-flows.
@@ -907,7 +909,7 @@ variable "flows" {
   # A conditional instead of ||, because || only short-circuits from Terraform 1.12,
   # and before that the right side fails on a null flows.
   validation {
-    condition     = var.flows == null ? true : length(var.flows.admin_password) >= 32
+    condition     = var.flows == null ? true : (var.flows.admin_password == null ? true : length(var.flows.admin_password) >= 32)
     error_message = "flows.admin_password has to be at least 32 characters long."
   }
 }

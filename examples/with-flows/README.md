@@ -17,9 +17,11 @@ Flows runs in the same cluster and namespace as Spacelift, and uses the same dat
 
 ## Usage
 
-See [main.tf](main.tf). The `flows` block is the only Flows-specific part: `domain`, `acm_arn`, `organization_name`, `admin_email` and `admin_password` are required, `database_url`, `expose_gateway`, `service_account_name` and `extra_config` are optional.
+See [main.tf](main.tf). The `flows` block is the only Flows-specific part: `domain`, `acm_arn`, `organization_name` and `admin_email` are required, `admin_password`, `database_url`, `expose_gateway`, `service_account_name` and `extra_config` are optional.
 
 Flows needs `license_token` too. The module puts it into the Flows config, and Flows doesn't start without it.
+
+There is no `admin_password` in the example: people get into Flows through Spacelift, and root space admins there are admins in Flows too. Set `admin_password` (at least 32 characters) if you want a break-glass login for when Spacelift Deploy is unavailable.
 
 ## Images
 
