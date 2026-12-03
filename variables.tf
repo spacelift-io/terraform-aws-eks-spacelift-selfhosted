@@ -18,7 +18,7 @@ variable "server_domain" {
 
 variable "license_token" {
   type        = string
-  description = "The JWT token for using Spacelift. Only required for generating the kubernetes_secrets output. It can be ignored if you are not using that output."
+  description = "The JWT token for using Spacelift. Only used in the kubernetes_secrets output. If you leave it empty, fill in the license there yourself."
   default     = ""
   sensitive   = true
 }
@@ -882,10 +882,13 @@ variable "flows" {
     extra_config         = optional(any)
   })
   description = <<-EOT
-    Deploys Spacelift Flows next to Spacelift. Leave null to not deploy it. Needs `license_token` to be set as well.
+    Deploys Spacelift Flows next to Spacelift. Leave null to not deploy it.
 
     When set, the module creates the Flows bucket, its KMS key and the IAM role, and adds Flows to the `kubernetes_secrets`,
     `kubernetes_ingress_class` and `helm_values` outputs.
+
+    `license_token` isn't required, but without it the Flows config in `kubernetes_secrets` has an empty
+    `selfHosted.licenseToken`. Fill it in before you apply that output, because Flows doesn't start without it.
 
     - `domain`: the domain Flows is served on, without protocol and port (e.g., flows.example.com).
     - `acm_arn`: AWS Certificate Manager ARN for the Flows certificate. It has to cover `domain` and its

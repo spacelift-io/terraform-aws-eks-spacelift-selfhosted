@@ -173,6 +173,9 @@ The module is published as `spacelift-io/eks-spacelift-selfhosted/aws` on both t
 
 To deploy [Spacelift Flows](https://docs.spacelift.io/flows/introduction) next to Spacelift, set the `flows` variable. Your license has to include Flows, and Flows needs an ACM certificate of its own.
 
+> [!NOTE]
+> `license_token` is optional, with or without Flows. If you don't set it, the license is empty in the `kubernetes_secrets` output, both in the Spacelift secret and in the Flows config. Fill it in before applying that output.
+
 The [examples/with-flows](examples/with-flows) directory has the prerequisites, a full example and the rest of the details.
 
 ### External workers
