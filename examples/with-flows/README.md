@@ -19,7 +19,10 @@ Flows runs in the same cluster and namespace as Spacelift, and uses the same dat
 
 See [main.tf](main.tf). The `flows` block is the only Flows-specific part: `domain`, `acm_arn`, `organization_name` and `admin_email` are required, `admin_password`, `database_url`, `expose_gateway`, `service_account_name` and `extra_config` are optional.
 
-Flows needs `license_token` too. The module puts it into the Flows config, and Flows doesn't start without it.
+Flows needs the license token too, and doesn't start without it. The module doesn't force you to pass it:
+
+- With `license_token` set, the module puts it into the Flows config in the `kubernetes_secrets` output.
+- Without it, `selfHosted.licenseToken` is empty in that output. Fill it in before you apply the output, or write the Flows secret yourself.
 
 There is no `admin_password` in the example: people get into Flows through Spacelift, and root space admins there are admins in Flows too. Set `admin_password` (at least 32 characters) if you want a break-glass login for when Spacelift Deploy is unavailable.
 
