@@ -10,69 +10,6 @@
 > Nothing has to be configured for it - the generated `spacelift-drain` secret
 > carries no scheduler key at all.
 
-> [!IMPORTANT]
-> ## 🔄 Upgrading to v3.0.0 - Breaking changes
->
-> Click below to see the full upgrade guide with breaking changes.
-
-<details>
-<summary><h3>📋 Full v3.0.0 Upgrade Guide</h3></summary>
-
-### Breaking Changes
-
-#### Mandatory Version Parameters
-
-Two previously optional parameters are now **required** and have no default values:
-
-- **`eks_cluster_version`** - The Kubernetes version for your EKS cluster (previously defaulted to `"1.32"`)
-- **`rds_engine_version`** - The PostgreSQL engine version for RDS (previously defaulted to `"16.6"`)
-
-**Why this change?** Hardcoded defaults prevent us from ever updating them without causing unexpected infrastructure changes for existing users. Explicit version specification is simpler and gives you full control.
-
-**Action Required:** You must explicitly set these values in your module configuration:
-
-```hcl
-module "spacelift" {
-  source  = "spacelift-io/eks-spacelift-selfhosted/aws"
-  version = "~> 3.0"
-
-  # New required parameters
-  eks_cluster_version = "1.32"  # or your preferred Kubernetes version
-  rds_engine_version  = "16.6"  # or your preferred PostgreSQL version
-
-  # ... other variables
-}
-```
-
-### Example Migration
-
-**Before (v2.x.x):**
-```hcl
-module "spacelift" {
-  source  = "spacelift-io/eks-spacelift-selfhosted/aws"
-  version = "2.0.0"
-
-  aws_region    = var.aws_region
-  server_domain = var.server_domain
-}
-```
-
-**After (v3.0.0):**
-```hcl
-module "spacelift" {
-  source  = "spacelift-io/eks-spacelift-selfhosted/aws"
-  version = "3.0.0"
-
-  aws_region    = var.aws_region
-  server_domain = var.server_domain
-
-  eks_cluster_version = "1.32"  # Now required
-  rds_engine_version  = "16.6"  # Now required
-}
-```
-
-</details>
-
 ---
 
 This module creates the base infrastructure for a self-hosted Spacelift instance running on AWS EKS. The module is intended to be used alongside the EKS getting started guide in our documentation.
@@ -118,12 +55,12 @@ provider "aws" {
 
 module "spacelift" {
   source  = "spacelift-io/eks-spacelift-selfhosted/aws"
-  version = "~> 4.3"
+  version = "~> 4.6"
 
   aws_region = var.aws_region
 
-  eks_cluster_version = "1.34" # Optional: Kubernetes version. Omit to use latest available version (recommended).
-  rds_engine_version  = "17.7" # Postgres version
+  eks_cluster_version = "1.35" # Optional: Kubernetes version. Omit to use latest available version (recommended).
+  rds_engine_version  = "18.6" # Postgres version
 
   # Optional: Set upgrade policy to STANDARD for more frequent upgrades and lower cost
   eks_upgrade_policy = {
@@ -180,10 +117,15 @@ The [examples/with-flows](examples/with-flows) directory has the prerequisites, 
 
 ### External workers
 
+> [!WARNING]
+> MQTT worker communication is deprecated. Workers are moving to HTTP long-polling, available since Self-Hosted v6.4.0, and we recommend switching your worker pools by January 1, 2027. Poll-mode workers only need outbound HTTPS to your Spacelift server, so there is no MQTT domain to expose. The `mqtt_broker_*` variables will be removed in a future major version of this module.
+>
+> To switch, see [Worker communication](https://docs.spacelift.io/self-hosted/latest/concepts/worker-pools#worker-communication) in the docs. The setup below is only needed for workers that still use MQTT.
+
 ```hcl
 module "spacelift" {
   source  = "spacelift-io/eks-spacelift-selfhosted/aws"
-  version = "~> 4.3"
+  version = "~> 4.6"
 
   # other variables...
 
@@ -214,7 +156,7 @@ By default the module creates private ECR repositories, and you push the Spaceli
 ```hcl
 module "spacelift" {
   source  = "spacelift-io/eks-spacelift-selfhosted/aws"
-  version = "~> 4.4"
+  version = "~> 4.6"
 
   # other variables...
 
@@ -273,19 +215,19 @@ See below for an example.
 ```hcl
 module "spacelift" {
   source  = "spacelift-io/spacelift-selfhosted/aws"
-  version = "~> 3.3"
+  version = "~> 3.5"
   # ...
 }
 
 module "iam" {
   source  = "spacelift-io/eks-spacelift-selfhosted/aws//modules/iam"
-  version = "~> 4.3"
+  version = "~> 4.6"
   # ...
 }
 
 module "kube_outputs" {
   source  = "spacelift-io/eks-spacelift-selfhosted/aws//modules/kube-outputs"
-  version = "~> 4.3"
+  version = "~> 4.6"
   # ...
 }
 ```
@@ -348,7 +290,7 @@ locals {
   # The name of the EKS cluster that will be created. This needs to be defined up
   # front to allow the VPC subnets to be tagged correctly.
   cluster_name = "spacelift-cluster"
-  cluster_version = "1.34"
+  cluster_version = "1.35"
 }
 
 module "vpc" {
@@ -381,7 +323,7 @@ module "vpc" {
 
 module "spacelift_eks" {
   source  = "spacelift-io/eks-spacelift-selfhosted/aws"
-  version = "~> 4.3"
+  version = "~> 4.6"
 
   # other variables...
 
@@ -397,7 +339,7 @@ module "spacelift_eks" {
 
   eks_cluster_name    = local.cluster_name
   eks_cluster_version = local.cluster_version
-  rds_engine_version  = "17.7"
+  rds_engine_version  = "18.6"
 }
 ```
 
@@ -409,7 +351,7 @@ To use an existing KMS key, set `ebs_encryption.kms_key_arn`, if unset the modul
 ```hcl
 module "spacelift_eks" {
   source  = "spacelift-io/eks-spacelift-selfhosted/aws"
-  version = "~> 4.3"
+  version = "~> 4.6"
 
   # other variables...
 

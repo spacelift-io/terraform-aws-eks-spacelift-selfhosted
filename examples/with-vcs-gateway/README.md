@@ -45,7 +45,7 @@ architecture-beta
 ```hcl
 module "spacelift_eks_selfhosted" {
   source  = "spacelift-io/eks-spacelift-selfhosted/aws"
-  version = "~> 4.3"
+  version = "~> 4.6"
 
   # Other variables...
 
