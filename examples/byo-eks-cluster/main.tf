@@ -21,15 +21,15 @@ locals {
 
 module "spacelift" {
   source             = "spacelift-io/spacelift-selfhosted/aws"
-  version            = "~> 3.3"
+  version            = "~> 3.5"
   region             = local.aws_region
   website_endpoint   = local.website_endpoint
-  rds_engine_version = "17.7"
+  rds_engine_version = "18.6"
 }
 
 module "iam" {
   source                               = "spacelift-io/eks-spacelift-selfhosted/aws//modules/iam"
-  version                              = "~> 4.3"
+  version                              = "~> 4.6"
   aws_account_id                       = local.aws_account_id
   aws_partition                        = local.aws_partition
   deliveries_bucket_name               = module.spacelift.deliveries_bucket_name
@@ -56,7 +56,7 @@ module "iam" {
 
 module "kube_outputs" {
   source  = "spacelift-io/eks-spacelift-selfhosted/aws//modules/kube-outputs"
-  version = "~> 4.3"
+  version = "~> 4.6"
 
   aws_region                           = local.aws_region
   database_read_only_url               = module.spacelift.database_read_only_url
