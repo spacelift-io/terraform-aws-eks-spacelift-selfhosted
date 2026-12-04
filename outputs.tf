@@ -230,6 +230,12 @@ output "database_iam_read_only_url" {
   value       = module.spacelift.database_iam_read_only_url
 }
 
+output "flows_database_url" {
+  description = "The URL to the Spacelift Flows database on the write endpoint of the cluster, with the same user as Spacelift. Only populated if create_database is true."
+  value       = module.spacelift.flows_database_url
+  sensitive   = true
+}
+
 output "database_secret_arn" {
   description = "ARN of the Secrets Manager secret holding the database connection strings. Will be null if create_database is false."
   value       = module.spacelift.database_secret_arn
