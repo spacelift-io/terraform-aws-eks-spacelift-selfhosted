@@ -90,6 +90,7 @@ module "spacelift" {
   rds_enable_http_endpoint               = var.rds_enable_http_endpoint
   rds_allow_auto_minor_version_upgrade   = var.rds_allow_auto_minor_version_upgrade
   rds_enabled_cloudwatch_logs_exports    = var.rds_enabled_cloudwatch_logs_exports
+  rds_cluster_tags                       = var.rds_cluster_tags
 
   s3_bucket_configuration          = var.s3_bucket_configuration
   enable_flows                     = local.flows_enabled
