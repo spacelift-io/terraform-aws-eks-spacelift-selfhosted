@@ -333,8 +333,8 @@ variable "create_container_registry" {
     With false, the ecr_* outputs are null, and the shell, kubernetes_secrets and helm_values outputs carry no ECR
     image settings. To pull the images from oci.spacelift.io, set spacelift_registry_pull_secret_name as well.
 
-    On an existing installation, setting it to false removes the repositories from the module, see the README for
-    how to keep or delete them.
+    On an existing installation, setting it to false removes the repositories from the module, see
+    examples/with-spacelift-registry for how to keep or delete them.
   EOT
   default     = true
 }
@@ -370,7 +370,7 @@ variable "number_of_images_to_retain" {
 
 variable "ecr_force_delete" {
   type        = bool
-  description = "Whether to force delete the ECRs, even if they contain images. Not used if create_container_registry is false. To delete the repositories with their images when turning create_container_registry off, set it to true one apply before, see the README."
+  description = "Whether to force delete the ECRs, even if they contain images. Not used if create_container_registry is false. To delete the repositories with their images when turning create_container_registry off, set it to true one apply before, see examples/with-spacelift-registry."
   default     = false
 }
 
@@ -928,7 +928,7 @@ variable "rds_iam_auth" {
     What it sets up: `rds-db:connect` on `db_username` for the IRSA roles, the environment the services need
     to use it, and a passwordless connection string for that user in the `kubernetes_secrets` output.
 
-    What you still have to do: create the user in Postgres and grant it `rds_iam` (see the README).
+    What you still have to do: create the user in Postgres and grant it `rds_iam` (see examples/with-rds-iam-auth).
     It must not be the master user - granting it `rds_iam` costs you password login, and with it break-glass access.
 
     `cluster_resource_id` defaults to the cluster this module creates, and has to be set explicitly when `create_database` is false.
