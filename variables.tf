@@ -274,6 +274,12 @@ variable "rds_enable_http_endpoint" {
   default     = null
 }
 
+variable "rds_cluster_tags" {
+  type        = map(string)
+  description = "Tags to apply to the Aurora regional cluster."
+  default     = {}
+}
+
 ### S3
 
 variable "s3_bucket_configuration" {
