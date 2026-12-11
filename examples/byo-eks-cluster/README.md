@@ -51,6 +51,24 @@ To use this example, you'll need the following information from your existing EK
 - **AWS Region**: The region where your EKS cluster is deployed
 - **Domain**: The domain where you want to access Spacelift
 
+## Database access
+
+The database only accepts connections from security groups you allow. Add a rule for the nodes of your cluster:
+
+```hcl
+# Allow the cluster nodes to access the database.
+resource "aws_vpc_security_group_ingress_rule" "cluster_database_ingress_rule" {
+  # If you deploy into an existing VPC, don't use the module output here and provide the VPC ID yourself instead.
+  security_group_id            = module.spacelift.database_security_group_id
+  description                  = "Only accept TCP connections on appropriate port from EKS cluster nodes"
+  from_port                    = 5432
+  to_port                      = 5432
+  ip_protocol                  = "tcp"
+  // ID of the primary security group of the existing EKS cluster
+  referenced_security_group_id = "sg-01234567890abcdef"
+}
+```
+
 ## Modules Used
 
 - **spacelift**: Creates core AWS infrastructure (S3, RDS, ECR, etc.)
