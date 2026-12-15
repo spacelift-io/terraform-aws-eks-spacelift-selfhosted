@@ -446,3 +446,13 @@ output "flows_agent_pool_token" {
   value       = one(random_password.flows_default_agent_pool_token[*].result)
   sensitive   = true
 }
+
+output "sqs_queue_urls" {
+  description = "Map of all SQS queue URLs. Will be null if create_sqs is false."
+  value       = module.spacelift.sqs_queue_urls
+}
+
+output "sqs_queue_arns" {
+  description = "Map of all SQS queue ARNs. Will be null if create_sqs is false."
+  value       = module.spacelift.sqs_queue_arns
+}
