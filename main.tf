@@ -37,7 +37,7 @@ locals {
 
 module "spacelift" {
   source  = "spacelift-io/spacelift-selfhosted/aws"
-  version = "3.5.1"
+  version = "3.6.1"
 
   unique_suffix    = local.unique_suffix
   region           = var.aws_region
